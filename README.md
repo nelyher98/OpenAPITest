@@ -30,14 +30,14 @@ If the API later needs to persist or retrieve customer information, typical Mule
 ```text
 HTTP Listener
       │
-      ▼
+      v
 Transform Message
    (DataWeave 2.0)
       │
-      ▼
+      v
 Error Handling
-      │
-      ▼
+      |
+      v
 HTTP Response
 (application/json)
 ```
