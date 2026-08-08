@@ -1,0 +1,37 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Customer Process API",
+    "version": "1.0.0",
+    "description": "Transforms and normalizes CRM payloads into a canonical customer object."
+  },
+  "paths": {
+    "/customers/process": {
+      "post": {
+        "summary": "Process Customer Payload",
+        "operationId": "processCustomer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {},
+            "application/xml": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully normalized customer",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "Validation failure or invalid payload format",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}
