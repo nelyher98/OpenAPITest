@@ -1,0 +1,122 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Customer Process API",
+    "version": "1.0.0",
+    "description": "Transforms and normalizes CRM payloads into a canonical customer object."
+  },
+  "paths": {
+    "/customers/process": {
+      "post": {
+        "summary": "Process Customer Payload",
+        "operationId": "processCustomer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Flexible JSON customer input from source system"
+              }
+            },
+            "application/xml": {
+              "schema": {
+                "type": "object",
+                "description": "Flexible XML customer input from source system"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully normalized customer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failure or invalid payload format",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CustomerResponse": {
+        "type": "object",
+        "required": ["customer"],
+        "properties": {
+          "customer": {
+            "type": "object",
+            "required": [
+              "customerId",
+              "firstName",
+              "lastName",
+              "fullName",
+              "email",
+              "dateOfBirth",
+              "age",
+              "address",
+              "sourceMeta"
+            ],
+            "properties": {
+              "customerId": { "type": "string", "nullable": true },
+              "externalId": { "type": "string", "nullable": true },
+              "firstName": { "type": "string" },
+              "lastName": { "type": "string" },
+              "fullName": { "type": "string" },
+              "email": { "type": "string", "format": "email" },
+              "dateOfBirth": { "type": "string", "format": "date" },
+              "age": { "type": "integer" },
+              "address": {
+                "type": "object",
+                "properties": {
+                  "street": { "type": "string", "nullable": true },
+                  "city": { "type": "string", "nullable": true },
+                  "state": { "type": "string", "nullable": true },
+                  "postalCode": { "type": "string", "nullable": true },
+                  "country": { "type": "string" }
+                }
+              },
+              "sourceMeta": {
+                "type": "object",
+                "properties": {
+                  "sourceSystem": { "type": "string", "nullable": true },
+                  "receivedAt": { "type": "string", "format": "date-time" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ValidationErrorResponse": {
+        "type": "object",
+        "required": ["error", "details"],
+        "properties": {
+          "error": { "type": "string", "example": "Validation failed" },
+          "details": {
+            "type": "array",
+            "items": { "type": "string" },
+            "example": [
+              "customerId or externalId is required",
+              "lastName is required",
+              "email is required"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

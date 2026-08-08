@@ -1,0 +1,23 @@
+{
+  "customer": {
+    "customerId": "C-1001",
+    "externalId": null,
+    "firstName": "Alice",
+    "lastName": "Smith",
+    "fullName": "Alice Smith",
+    "email": "alice.smith@example.com",
+    "dateOfBirth": "1990-04-15",
+    "age": 36,
+    "address": {
+      "street": "123 Main St",
+      "city": "Anytown",
+      "state": "CA",
+      "postalCode": "90210",
+      "country": "US"
+    },
+    "sourceMeta": {
+      "sourceSystem": "CRM-X",
+      "receivedAt": "2026-08-08T03:40:00Z"
+    }
+  }
+}
